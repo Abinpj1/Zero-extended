@@ -19,15 +19,27 @@ jobs:
           cp /tmp/upstream/app/build.gradle.kts app/build.gradle.kts
           sed -i 's/applicationId = "[^"]*"/applicationId = "com.abinpj1.zeroextended"/' app/build.gradle.kts
           sed -i 's/aurex debug/Zero Extended/g; s/Aurex Browser/Zero Extended/g' app/build.gradle.kts
-          find app/src/main/res/values* -name "*.xml" -exec sed -i 's/>Aurex Browser</>Zero Extended</g; s/>Aurex</>Zero Extended</g' {} +
+          find app/src/main/res/values* -name "*.xml" -exec sed -i 's/Aurex Browser/Zero Extended/g; s/Aurex Player/Zero Player/g; s/>Aurex</>Zero Extended</g; s/Aurex · Built by [^<]*/Zero · Built by Abin/g; s/@aurex_oss/@zero_browser_ex/g; s|https://t.me/aurex_oss|https://t.me/zero_browser_ex|g' {} +
           sed -i 's/android:label="[^"]*"/android:label="Zero Extended"/' app/src/main/AndroidManifest.xml
+          find app/src/main/res/mipmap* -type f \( -name "ic_launcher*.png" -o -name "ic_launcher*.webp" \) -delete
           python3 -c '
-          import glob, re
+          import glob, re, os
+          bg = """<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108"><path android:fillColor="#000000" android:pathData="M0,0h108v108h-108z"/></vector>"""
+          fg = """<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108"><path android:fillColor="#FFFFFF" android:pathData="M34,32 H74 V40 L45,68 H74 V76 H34 V68 L63,40 H34 Z"/></vector>"""
+          full = """<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108"><path android:fillColor="#000000" android:pathData="M0,0h108v108h-108z"/><path android:fillColor="#FFFFFF" android:pathData="M34,32 H74 V40 L45,68 H74 V76 H34 V68 L63,40 H34 Z"/></vector>"""
+          os.makedirs("app/src/main/res/drawable", exist_ok=True)
+          open("app/src/main/res/drawable/ic_launcher_background.xml", "w").write(bg)
+          open("app/src/main/res/drawable/ic_launcher_foreground.xml", "w").write(fg)
+          for p in glob.glob("app/src/main/res/drawable*/ic_about*.xml") + glob.glob("app/src/main/res/drawable*/ic_aurex*.xml") + glob.glob("app/src/main/res/drawable*/app_logo*.xml"):
+              open(p, "w").write(full)
           for p in glob.glob("app/src/main/**/*.kt", recursive=True):
               s = open(p).read()
               s = s.replace("aman-nitb-cse/Aurex-Browser", "Abinpj1/Zero-extended").replace("aman-nitb-cse", "Abinpj1")
-              s = re.sub(r"\"(AMAN|Aman|aman)\"", "\"abin\"", s)
-              s = s.replace("\"Aurex Browser\"", "\"Zero Extended\"").replace("\"Aurex\"", "\"Zero Extended\"")
+              s = re.sub(r"\"(AMAN|Aman|aman)\"", "\"Abin\"", s)
+              s = s.replace("Aurex Browser", "Zero Extended").replace("Aurex Player", "Zero Player")
+              s = s.replace("\"Aurex\"", "\"Zero Extended\"")
+              s = re.sub(r"Aurex · Built by [^\"]+", "Zero · Built by Abin", s)
+              s = s.replace("https://t.me/aurex_oss", "https://t.me/zero_browser_ex").replace("@aurex_oss", "@zero_browser_ex")
               open(p, "w").write(s)
           '
           chmod +x ./gradlew
