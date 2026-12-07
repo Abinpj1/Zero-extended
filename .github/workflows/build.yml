@@ -9,21 +9,9 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-      - name: Clean Rebrand & Build APK
+      - name: Rebrand and Build
         run: |
-          git clone --depth 1 https://github.com/aman-nitb-cse/Aurex-Browser.git /tmp/upstream
-          rm -rf app/src/main/java app/src/main/kotlin app/src/main/AndroidManifest.xml app/build.gradle.kts
-          cp -r /tmp/upstream/app/src/main/java app/src/main/ 2>/dev/null || true
-          cp -r /tmp/upstream/app/src/main/kotlin app/src/main/ 2>/dev/null || true
-          cp /tmp/upstream/app/src/main/AndroidManifest.xml app/src/main/AndroidManifest.xml
-          cp /tmp/upstream/app/build.gradle.kts app/build.gradle.kts
-          sed -i 's/applicationId = "[^"]*"/applicationId = "com.abinpj1.zeroextended"/' app/build.gradle.kts
-          sed -i 's/aurex debug/Zero Extended/g; s/Aurex Browser/Zero Extended/g' app/build.gradle.kts
-          find app/src/main/res/values* -name "*.xml" -exec sed -i 's/Aurex Browser/Zero Extended/g; s/Aurex Player/Zero Player/g; s/Aurex is up to date/Zero Extended is up to date/g; s/Aurex is up-to-date/Zero Extended is up-to-date/g; s/>Aurex</>Zero Extended</g; s/Aurex · Built by [^<]*/Zero · Built by Abin/g; s/@aurex_oss/@zero_browser_ex/g; s|https://t.me/aurex_oss|https://t.me/zero_browser_ex|g' {} +
-          sed -i 's/android:label="[^"]*"/android:label="Zero Extended"/' app/src/main/AndroidManifest.xml
-          find app/src/main/res/mipmap* -type f \( -name "ic_launcher*.png" -o -name "ic_launcher*.webp" \) -delete
           python3 .github/rebrand.py
-          ls -la app/src/main/res/drawable*
           chmod +x ./gradlew
           ./gradlew assembleDebug --parallel --build-cache
       - name: Upload APK
