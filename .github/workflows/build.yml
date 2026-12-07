@@ -9,16 +9,27 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-      - name: Restore config & Build APK
+      - name: Clean Rebrand & Build APK
         run: |
-          if [ ! -s app/build.gradle.kts ]; then
-            curl -fsSL https://raw.githubusercontent.com/aman-nitb-cse/Aurex-Browser/main/app/build.gradle.kts -o app/build.gradle.kts
-            sed -i 's/applicationId = "[^"]*"/applicationId = "com.abinpj1.zeroextended"/' app/build.gradle.kts
-          fi
-          if ! grep -q "</manifest>" app/src/main/AndroidManifest.xml 2>/dev/null; then
-            curl -fsSL https://raw.githubusercontent.com/aman-nitb-cse/Aurex-Browser/main/app/src/main/AndroidManifest.xml -o app/src/main/AndroidManifest.xml
-            sed -i 's/android:label="Aurex[^"]*"/android:label="Zero Extended"/g' app/src/main/AndroidManifest.xml
-          fi
+          git clone --depth 1 https://github.com/aman-nitb-cse/Aurex-Browser.git /tmp/upstream
+          rm -rf app/src/main/java app/src/main/kotlin app/src/main/AndroidManifest.xml app/build.gradle.kts
+          cp -r /tmp/upstream/app/src/main/java app/src/main/ 2>/dev/null || true
+          cp -r /tmp/upstream/app/src/main/kotlin app/src/main/ 2>/dev/null || true
+          cp /tmp/upstream/app/src/main/AndroidManifest.xml app/src/main/AndroidManifest.xml
+          cp /tmp/upstream/app/build.gradle.kts app/build.gradle.kts
+          sed -i 's/applicationId = "[^"]*"/applicationId = "com.abinpj1.zeroextended"/' app/build.gradle.kts
+          sed -i 's/aurex debug/Zero Extended/g; s/Aurex Browser/Zero Extended/g' app/build.gradle.kts
+          find app/src/main/res/values* -name "*.xml" -exec sed -i 's/>Aurex Browser</>Zero Extended</g; s/>Aurex</>Zero Extended</g' {} +
+          sed -i 's/android:label="[^"]*"/android:label="Zero Extended"/' app/src/main/AndroidManifest.xml
+          python3 -c '
+          import glob, re
+          for p in glob.glob("app/src/main/**/*.kt", recursive=True):
+              s = open(p).read()
+              s = s.replace("aman-nitb-cse/Aurex-Browser", "Abinpj1/Zero-extended").replace("aman-nitb-cse", "Abinpj1")
+              s = re.sub(r"\"(AMAN|Aman|aman)\"", "\"abin\"", s)
+              s = s.replace("\"Aurex Browser\"", "\"Zero Extended\"").replace("\"Aurex\"", "\"Zero Extended\"")
+              open(p, "w").write(s)
+          '
           chmod +x ./gradlew
           ./gradlew assembleDebug --parallel --build-cache
       - name: Upload APK
