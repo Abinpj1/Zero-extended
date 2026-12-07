@@ -1,218 +1,58 @@
 <a id="top"></a>
 
 <div align="center">
-<img src="docs/hero.svg" alt="Aurex Browser: Fast. Private. Powerful." width="100%">
-<br>
-<br>
+
+<h1>⚡ Zero Extended</h1>
+<p><strong>Fast. Private. Uncompromised.</strong></p>
+<p>A lightweight, liquid-glass Android browser built for speed, built-in ad & tracker blocking, multi-threaded media downloads, and distraction-free streaming.</p>
+
 <p>
-<a href="https://github.com/aman-nitb-cse/Aurex-Browser/releases/latest"><img src="https://img.shields.io/badge/Download-Latest%20APK-0A84FF?style=for-the-badge&logo=android&logoColor=white" alt="Download latest APK"></a>&nbsp;<a href="https://t.me/aurex_oss"><img src="https://img.shields.io/badge/Telegram-Community-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram"></a>
+<a href="https://github.com/Abinpj1/Zero-extended/actions"><img src="https://img.shields.io/badge/Download-Latest%20APK-000000?style=for-the-badge&logo=android&logoColor=white" alt="Download Latest APK"></a>&nbsp;
+<a href="https://t.me/zero_browser_ex"><img src="https://img.shields.io/badge/Telegram-@zero__browser__ex-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram"></a>
 </p>
-<br>
+
 <p>
-<a href="https://github.com/aman-nitb-cse/Aurex-Browser/releases/latest"><img src="https://img.shields.io/github/v/release/aman-nitb-cse/Aurex-Browser?style=flat-square&color=0A84FF&labelColor=1C1C1E&label=Release" alt="Release"></a>&nbsp;&nbsp;
 <img src="https://img.shields.io/badge/Android-7.0%2B-30D158?style=flat-square&labelColor=1C1C1E&logo=android&logoColor=white" alt="Android 7.0+">&nbsp;&nbsp;
-<a href="https://github.com/aman-nitb-cse/Aurex-Browser/stargazers"><img src="https://badgen.net/github/stars/aman-nitb-cse/Aurex-Browser?color=FF9F0A&labelColor=1C1C1E&icon=github" alt="Stars"></a>&nbsp;&nbsp;
-<a href="https://github.com/aman-nitb-cse/Aurex-Browser/releases"><img src="https://img.shields.io/github/downloads/aman-nitb-cse/Aurex-Browser/total?style=flat-square&color=30D158&labelColor=1C1C1E&logo=github&logoColor=white&label=Downloads" alt="Total downloads"></a>&nbsp;&nbsp;
+<a href="https://github.com/Abinpj1/Zero-extended/stargazers"><img src="https://badgen.net/github/stars/Abinpj1/Zero-extended?color=FF9F0A&labelColor=1C1C1E&icon=github" alt="Stars"></a>&nbsp;&nbsp;
+<a href="https://github.com/Abinpj1/Zero-extended/actions"><img src="https://img.shields.io/github/actions/workflow/status/Abinpj1/Zero-extended/build.yml?style=flat-square&color=30D158&labelColor=1C1C1E&logo=github&label=Build" alt="Build Status"></a>&nbsp;&nbsp;
 <img src="https://img.shields.io/badge/License-GPL%20v3-BF5AF2?style=flat-square&labelColor=1C1C1E" alt="GPL v3">
 </p>
-<br>
-<sub>⭐ If Aurex is useful to you, please consider giving the repo a star — it really helps!</sub>
+
+<sub>⭐ Star this repo if you enjoy using Zero Extended — join <a href="https://t.me/zero_browser_ex">@zero_browser_ex</a> for updates and builds.</sub>
 </div>
 
 <br>
 
-<a id="install"></a>
-
-## 📥 Download & Install
-
-<div align="center">
-<p>
-<a href="https://rookieenough.github.io/Orion-Data/app/?id=aurex-browser"><img src="https://raw.githubusercontent.com/RookieEnough/Orion-Store/refs/heads/main/assets/orion-badge.png" alt="Get it on Orion Store" height="64"></a>&nbsp;&nbsp;&nbsp;
-<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Aman-nitb-cse/Aurex-Browser"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="64"></a>
-</p>
-</div>
+> **Zero Extended** is fully open source and built transparently via GitHub Actions. It renders the web locally on your device; how external websites handle your data is governed by each site's own privacy policy. Please use the browser and its built-in downloader responsibly in accordance with applicable laws and site terms.
 
 <br>
 
-> Aurex Browser is **fully open source** — every line of it is in this repository, free to read and audit (see **Build** below). It simply renders the pages you browse; what a site does with your data is governed by **that site's own privacy policy**, not Aurex's. The developer takes no responsibility for the content, behaviour or policies of third-party websites, or for how the app and its downloader are used — that is on the person using it, within the laws of their country.
+## ✨ Highlights
 
-<br>
-
-<a id="screens"></a>
-
-## 📱 See it
-
-<div align="center">
-<table>
-<tr>
-<td align="center" valign="top"><img src="docs/screen-home.svg" alt="Home screen" width="215"><br><b>Home</b><br><sub>Search, Shield counter,<br>favourites, recent sites</sub></td>
-<td align="center" valign="top"><img src="docs/screen-downloads.svg" alt="Download manager" width="215"><br><b>Downloads</b><br><sub>Live parts map, speed,<br>time left, swipe actions</sub></td>
-<td align="center" valign="top"><img src="docs/screen-settings.svg" alt="Settings" width="215"><br><b>Settings</b><br><sub>Searchable, ten<br>grouped sections</sub></td>
-<td align="center" valign="top"><img src="docs/screen-appearance.svg" alt="Appearance settings" width="215"><br><b>Appearance</b><br><sub>Theme, dark websites,<br>transparency, haptics</sub></td>
-</tr>
-</table>
-</div>
-
-<br>
-
-## ✨ What's inside
-
-<div align="center">
-<img src="docs/features.svg" alt="Shield, private tabs, dark websites, built-in player, universal downloader and customisation" width="100%">
-</div>
-
-<br>
-
-<a id="glass"></a>
-
-## 🪟 Liquid Glass
-
-<div align="center">
-<img src="docs/design-language.svg" alt="Aurex liquid-glass design language: radii, transparency slider, themes, palette and haptics" width="100%">
-</div>
-
-<br>
-
-The floating toolbar, cards and panels are layered glass: a translucent fill, a soft highlight on the top edge, a two-tone rim and a gentle glow at the bottom. The toolbar is yours to rearrange, and the transparency slider decides how much of the page shows through.
-
-<br>
-
-<a id="shield"></a>
-
-## 🛡️ Shield
-
-<div align="center">
-<img src="docs/shield-pipeline.svg" alt="How Shield blocks ads, trackers and popups: filter rules, host lists, popup guard and cosmetic hiding" width="100%">
-</div>
-
-<br>
-
-- Rules come from **EasyList, EasyPrivacy, uBlock Origin and AdGuard**, host lists from **StevenBlack and Peter Lowe** (refreshed weekly)
-- **YouTube ad skipping** on top of the filters
-- The **home screen counter** shows how many threats Shield has blocked
-
-<br>
-
-<a id="downloads"></a>
-
-## ⚡ Downloads
-
-<div align="center">
-<img src="docs/parts-map.svg" alt="Animated parts map: a file split into parts that turn blue while downloading and green when done" width="100%">
-</div>
-
-<br>
-
-Big files are split into **4-48 parts** and fetched over **2-16 parallel connections**, and the engine **resumes from the parts already saved**.
-
-- **HLS** (with AES-128), **DASH** and plain files, plus a **universal downloader** powered by yt-dlp and FFmpeg
-- **Pause, resume, retry**, multi-select, swipe to delete or share, copy link
-- **Downloaded videos stay seekable**, with no re-encoding
-- **Floating download button** over a playing video for a quick save
-
-<br>
-
-<div align="center">
-<img src="docs/quality-sheet.svg" alt="Compact download quality card in the bottom-right corner" width="100%">
-</div>
-
-<br>
-
-The quality picker is a compact card in the bottom-right corner, not a full-screen sheet. Turn on **Always best quality** and it is skipped entirely.
-
-<br>
-
-<a id="player"></a>
-
-## 🎬 Player
-
-<div align="center">
-<img src="docs/screen-player.svg" alt="Built-in video player with aspect, lock, speed and quality controls" width="72%">
-</div>
-
-<br>
-
-| Feature | Details |
+| Module | What it does |
 |---|---|
-| **Gestures** | Swipe to seek or change brightness and volume, double-tap, long-press and pinch |
-| **Speed & controls** | Speed from 0.25x to 3x, aspect ratio, screen lock and a quality switch |
-| **Picture-in-Picture** | Picture-in-Picture and background playback |
-| **2K / 4K** | Offered only if your phone can decode it |
-| **Quick access** | Floating media button and media dock to reach the player from any page |
+| **🪟 Liquid Glass UI** | Translucent floating toolbars, layered cards, customizable transparency, dark mode for websites, and tactile haptics |
+| **🛡️ Zero Shield** | Blocks ads, trackers, and popups using EasyList, EasyPrivacy, uBlock Origin, AdGuard, StevenBlack, and Peter Lowe lists plus YouTube ad skipping |
+| **⚡ Multi-Part Downloader** | Splits files into **4–48 parts** across **2–16 parallel connections** with resume support, HLS (AES-128), DASH, and yt-dlp + FFmpeg integration |
+| **🎬 Zero Player** | Built-in media player with swipe gestures (seek, brightness, volume), 0.25x–3x speed, screen lock, PiP, background play, and floating media dock |
+| **🔒 Device-Locked Privacy** | Biometric/PIN lock for Private Tabs and Adult-Content Filter, plus strict third-party cookie blocking |
+| **🌐 Power Browsing** | Reader mode, desktop mode, data saver, long screenshots, 7 toggleable gestures, 7 search engines, and customizable menus |
 
 <br>
 
-<a id="privacy"></a>
+## 📥 Get the APK
 
-## 🔒 Privacy
-
-<div align="center">
-<table>
-<tr>
-<td width="33%" valign="top"><b>Private tabs</b><br><sub>Open only behind your phone's own lock: fingerprint, face, PIN or pattern.</sub></td>
-<td width="33%" valign="top"><b>Adult-content filter</b><br><sub>Turning it off needs the same phone-lock check.</sub></td>
-<td width="33%" valign="top"><b>Third-party cookies</b><br><sub>Blocked, so sites cannot follow you around.</sub></td>
-</tr>
-</table>
-</div>
+1. Open the **[Actions](https://github.com/Abinpj1/Zero-extended/actions)** tab on this repository.
+2. Select the latest green **Build APK** workflow run.
+3. Scroll down to **Artifacts** and download **`Zero-Extended-APK`**.
 
 <br>
 
-## 🌐 Browsing
+## 🛠️ Build from Source
 
-Reader mode, find in page, bookmarks, history, desktop site, data saver and long screenshots. **7 gestures** you switch on one by one, **seven search engines**, and the toolbar and menu items are yours to pick. Aurex **updates itself** from GitHub Releases with a SHA-256 check.
-
-<br>
-
-## 🧱 Built with
-
-<div align="center">
-<img src="docs/tech-marquee.svg" alt="Kotlin, Jetpack Compose, Material 3, AndroidX Media3, ExoPlayer, OkHttp, yt-dlp, FFmpeg, youtubedl-android, Android WebView" width="100%">
-</div>
-
-<br>
-
-## 🛠️ Build
-
-Needs **JDK 17** and **Android SDK 35** (or just Android Studio).
+Requires **JDK 17** and **Android SDK 35**:
 
 ```bash
-git clone https://github.com/aman-nitb-cse/Aurex-Browser.git
-cd Aurex-Browser
+git clone [https://github.com/Abinpj1/Zero-extended.git](https://github.com/Abinpj1/Zero-extended.git)
+cd Zero-extended
 ./gradlew assembleDebug
-```
-
-<details>
-<summary><b>Permissions</b>: what Aurex asks for and why</summary>
-
-| Permission | Why |
-|---|---|
-| Internet, network state | Browsing, filter updates, downloads |
-| Notifications, foreground service, wake lock | Download progress and background playback |
-| Biometric | Phone-lock check for private tabs and the adult filter |
-| Install packages | In-app updates |
-| Camera, microphone, location | Only when a website asks for them |
-
-</details>
-
-<br>
-
-## 🤝 Contributing
-
-Fork, make your change, check that `./gradlew assembleDebug` builds, then open a pull request. Found a bug? [Open an issue](https://github.com/aman-nitb-cse/Aurex-Browser/issues) and paste the log from **Settings → General → Copy log**.
-
-The downloader relies on yt-dlp. Please respect copyright law and the terms of the sites you use.
-
-<br>
-
-## 📄 License
-
-GNU GPL v3.0. See [LICENSE](LICENSE). Built on [yt-dlp](https://github.com/yt-dlp/yt-dlp), [youtubedl-android](https://github.com/JunkFood02/youtubedl-android), [FFmpeg](https://ffmpeg.org), [AndroidX Media3](https://github.com/androidx/media), [OkHttp](https://github.com/square/okhttp) and community filter lists. Full credits are in **Settings → About**.
-
-<div align="center">
-<br>
-Made with ❤️ by **AMAN** · ⭐ Star the repo if you like Aurex
-
-<a href="#top">↑ Back to top</a>
-
-</div>
