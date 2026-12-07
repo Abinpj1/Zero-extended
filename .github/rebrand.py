@@ -1,4 +1,48 @@
-import glob, os, re, struct, zlib
+import glob, os, re, shutil, struct, subprocess, zlib
+
+subprocess.run(["git", "clone", "--depth", "1", "https://github.com/aman-nitb-cse/Aurex-Browser.git", "/tmp/upstream"], check=True)
+
+for target in ["app/src/main/java", "app/src/main/kotlin", "app/src/main/AndroidManifest.xml", "app/build.gradle.kts"]:
+    if os.path.isdir(target):
+        shutil.rmtree(target)
+    elif os.path.exists(target):
+        os.remove(target)
+
+for folder in ["java", "kotlin"]:
+    src = f"/tmp/upstream/app/src/main/{folder}"
+    if os.path.exists(src):
+        shutil.copytree(src, f"app/src/main/{folder}")
+
+shutil.copy("/tmp/upstream/app/src/main/AndroidManifest.xml", "app/src/main/AndroidManifest.xml")
+shutil.copy("/tmp/upstream/app/build.gradle.kts", "app/build.gradle.kts")
+
+g = open("app/build.gradle.kts").read()
+g = re.sub(r'applicationId = "[^"]*"', 'applicationId = "com.abinpj1.zeroextended"', g)
+g = g.replace("aurex debug", "Zero Extended").replace("Aurex Browser", "Zero Extended")
+open("app/build.gradle.kts", "w").write(g)
+
+m = open("app/src/main/AndroidManifest.xml").read()
+m = re.sub(r'android:label="[^"]*"', 'android:label="Zero Extended"', m, count=1)
+open("app/src/main/AndroidManifest.xml", "w").write(m)
+
+def clean_text(s):
+    s = s.replace("aman-nitb-cse/Aurex-Browser", "Abinpj1/Zero-extended").replace("aman-nitb-cse", "Abinpj1")
+    s = re.sub(r'"(AMAN|Aman|aman)"', '"Abin"', s)
+    s = s.replace("Aurex Browser", "Zero Extended").replace("Aurex Player", "Zero Player")
+    s = s.replace("Aurex is up to date", "Zero Extended is up to date").replace("Aurex is up-to-date", "Zero Extended is up-to-date")
+    s = s.replace(">Aurex<", ">Zero Extended<").replace('"Aurex"', '"Zero Extended"')
+    s = re.sub(r'Aurex · Built by [^"<]+', 'Zero · Built by Abin', s)
+    s = s.replace("https://t.me/aurex_oss", "https://t.me/zero_browser_ex").replace("@aurex_oss", "@zero_browser_ex")
+    return s
+
+for p in glob.glob("app/src/main/res/values*/*.xml"):
+    open(p, "w").write(clean_text(open(p).read()))
+
+for p in glob.glob("app/src/main/**/*.kt", recursive=True):
+    open(p, "w").write(clean_text(open(p).read()))
+
+for p in glob.glob("app/src/main/res/mipmap*/ic_launcher*.png") + glob.glob("app/src/main/res/mipmap*/ic_launcher*.webp"):
+    os.remove(p)
 
 bg = '<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108"><path android:fillColor="#000000" android:pathData="M0,0h108v108h-108z"/></vector>'
 fg = '<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108"><path android:fillColor="#FFFFFF" android:pathData="M34,32 H74 V40 L45,68 H74 V76 H34 V68 L63,40 H34 Z"/></vector>'
@@ -31,14 +75,4 @@ for p in glob.glob("app/src/main/res/drawable*/*"):
             if fn.endswith(".webp"):
                 os.remove(p)
 
-for p in glob.glob("app/src/main/**/*.kt", recursive=True):
-    s = open(p).read()
-    s = s.replace("aman-nitb-cse/Aurex-Browser", "Abinpj1/Zero-extended").replace("aman-nitb-cse", "Abinpj1")
-    s = re.sub(r'"(AMAN|Aman|aman)"', '"Abin"', s)
-    s = s.replace("Aurex Browser", "Zero Extended").replace("Aurex Player", "Zero Player")
-    s = s.replace("Aurex is up to date", "Zero Extended is up to date").replace("Aurex is up-to-date", "Zero Extended is up-to-date")
-    s = s.replace('"Aurex"', '"Zero Extended"')
-    s = re.sub(r'Aurex · Built by [^"]+', 'Zero · Built by Abin', s)
-    s = s.replace("https://t.me/aurex_oss", "https://t.me/zero_browser_ex").replace("@aurex_oss", "@zero_browser_ex")
-    open(p, "w").write(s)
-  
+print("DRAWABLES:", sorted(glob.glob("app/src/main/res/drawable*/*")))
