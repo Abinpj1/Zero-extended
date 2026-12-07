@@ -2,13 +2,13 @@ import glob, os, re, shutil, struct, subprocess, zlib
 
 subprocess.run(["git", "clone", "--depth", "1", "https://github.com/aman-nitb-cse/Aurex-Browser.git", "/tmp/upstream"], check=True)
 
-for target in ["app/src/main/java", "app/src/main/kotlin", "app/src/main/AndroidManifest.xml", "app/build.gradle.kts"]:
+for target in ["app/src/main/java", "app/src/main/kotlin", "app/src/main/res", "app/src/main/AndroidManifest.xml", "app/build.gradle.kts"]:
     if os.path.isdir(target):
         shutil.rmtree(target)
     elif os.path.exists(target):
         os.remove(target)
 
-for folder in ["java", "kotlin"]:
+for folder in ["java", "kotlin", "res"]:
     src = f"/tmp/upstream/app/src/main/{folder}"
     if os.path.exists(src):
         shutil.copytree(src, f"app/src/main/{folder}")
@@ -16,14 +16,18 @@ for folder in ["java", "kotlin"]:
 shutil.copy("/tmp/upstream/app/src/main/AndroidManifest.xml", "app/src/main/AndroidManifest.xml")
 shutil.copy("/tmp/upstream/app/build.gradle.kts", "app/build.gradle.kts")
 
-g = open("app/build.gradle.kts").read()
+with open("app/build.gradle.kts", "r") as f:
+    g = f.read()
 g = re.sub(r'applicationId = "[^"]*"', 'applicationId = "com.abinpj1.zeroextended"', g)
 g = g.replace("aurex debug", "Zero Extended").replace("Aurex Browser", "Zero Extended")
-open("app/build.gradle.kts", "w").write(g)
+with open("app/build.gradle.kts", "w") as f:
+    f.write(g)
 
-m = open("app/src/main/AndroidManifest.xml").read()
+with open("app/src/main/AndroidManifest.xml", "r") as f:
+    m = f.read()
 m = re.sub(r'android:label="[^"]*"', 'android:label="Zero Extended"', m, count=1)
-open("app/src/main/AndroidManifest.xml", "w").write(m)
+with open("app/src/main/AndroidManifest.xml", "w") as f:
+    f.write(m)
 
 def clean_text(s):
     s = s.replace("aman-nitb-cse/Aurex-Browser", "Abinpj1/Zero-extended").replace("aman-nitb-cse", "Abinpj1")
@@ -36,10 +40,16 @@ def clean_text(s):
     return s
 
 for p in glob.glob("app/src/main/res/values*/*.xml"):
-    open(p, "w").write(clean_text(open(p).read()))
+    with open(p, "r") as f:
+        txt = f.read()
+    with open(p, "w") as f:
+        f.write(clean_text(txt))
 
 for p in glob.glob("app/src/main/**/*.kt", recursive=True):
-    open(p, "w").write(clean_text(open(p).read()))
+    with open(p, "r") as f:
+        txt = f.read()
+    with open(p, "w") as f:
+        f.write(clean_text(txt))
 
 for p in glob.glob("app/src/main/res/mipmap*/ic_launcher*.png") + glob.glob("app/src/main/res/mipmap*/ic_launcher*.webp"):
     os.remove(p)
@@ -62,18 +72,21 @@ def make_z_png(sz=192):
     return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", sz, sz, 8, 6, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(bytes(raw))) + chunk(b"IEND", b"")
 
 os.makedirs("app/src/main/res/drawable", exist_ok=True)
-open("app/src/main/res/drawable/ic_launcher_background.xml", "w").write(bg)
-open("app/src/main/res/drawable/ic_launcher_foreground.xml", "w").write(fg)
+with open("app/src/main/res/drawable/ic_launcher_background.xml", "w") as f:
+    f.write(bg)
+with open("app/src/main/res/drawable/ic_launcher_foreground.xml", "w") as f:
+    f.write(fg)
 
 for p in glob.glob("app/src/main/res/drawable*/*"):
     fn = os.path.basename(p).lower()
     if any(k in fn for k in ["logo", "aurex", "about", "player", "launcher", "brand"]):
         if fn.endswith(".xml"):
-            open(p, "w").write(full)
+            with open(p, "w") as f:
+                f.write(full)
         elif fn.endswith((".png", ".webp")):
-            open(os.path.splitext(p)[0] + ".png", "wb").write(make_z_png())
+            with open(os.path.splitext(p)[0] + ".png", "wb") as f:
+                f.write(make_z_png())
             if fn.endswith(".webp"):
                 os.remove(p)
 
 print("DRAWABLES:", sorted(glob.glob("app/src/main/res/drawable*/*")))
-# run
