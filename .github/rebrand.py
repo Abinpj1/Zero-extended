@@ -76,3 +76,4 @@ for p in glob.glob("app/src/main/res/drawable*/*"):
                 os.remove(p)
 
 print("DRAWABLES:", sorted(glob.glob("app/src/main/res/drawable*/*")))
+# run
