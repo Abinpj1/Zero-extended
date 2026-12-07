@@ -9,12 +9,12 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-      - uses: android-actions/setup-android@v3
       - name: Build Debug APK
         run: |
+          cat Build_APK.command
           chmod +x ./gradlew
           ./gradlew tasks --all | grep -i assemble
-          ./gradlew assembleDebug || ./gradlew assembleFullDebug || ./gradlew assembleStandardDebug
+          ./gradlew :app:assembleDebug || ./gradlew assembleArm64Debug || ./gradlew assembleUniversalDebug
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
