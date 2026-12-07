@@ -7,7 +7,7 @@
 <p>A lightweight, liquid-glass Android browser built for speed, built-in ad & tracker blocking, multi-threaded media downloads, and distraction-free streaming.</p>
 
 <p>
-<a href="https://github.com/Abinpj1/Zero-extended/actions"><img src="https://img.shields.io/badge/Download-Latest%20APK-000000?style=for-the-badge&logo=android&logoColor=white" alt="Download Latest APK"></a>&nbsp;
+<a href="https://github.com/Abinpj1/Zero-extended/releases/latest"><img src="https://img.shields.io/badge/Download-Latest%20APK-000000?style=for-the-badge&logo=android&logoColor=white" alt="Download Latest APK"></a>&nbsp;
 <a href="https://t.me/zero_browser_ex"><img src="https://img.shields.io/badge/Telegram-@zero__browser__ex-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram"></a>
 </p>
 
