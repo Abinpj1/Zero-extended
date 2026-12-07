@@ -36,7 +36,7 @@ def clean_text(s):
     s = s.replace("Aurex is up to date", "Zero Extended is up to date").replace("Aurex is up-to-date", "Zero Extended is up-to-date")
     s = s.replace(">Aurex<", ">Zero Extended<").replace('"Aurex"', '"Zero Extended"')
     s = re.sub(r'Aurex · Built by [^"<]+', 'Zero · Built by Abin', s)
-    s = s.replace("https://t.me/aurex_oss", "https://t.me/zero_browser_ex").replace("@aurex_oss", "@zero_browser_ex")
+    s = s.replace("aurex_oss", "zero_browser_ex")
     return s
 
 for p in glob.glob("app/src/main/res/values*/*.xml"):
@@ -50,9 +50,6 @@ for p in glob.glob("app/src/main/**/*.kt", recursive=True):
         txt = f.read()
     with open(p, "w") as f:
         f.write(clean_text(txt))
-
-for p in glob.glob("app/src/main/res/mipmap*/ic_launcher*.png") + glob.glob("app/src/main/res/mipmap*/ic_launcher*.webp"):
-    os.remove(p)
 
 bg = '<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108"><path android:fillColor="#000000" android:pathData="M0,0h108v108h-108z"/></vector>'
 fg = '<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108"><path android:fillColor="#FFFFFF" android:pathData="M34,32 H74 V40 L45,68 H74 V76 H34 V68 L63,40 H34 Z"/></vector>'
@@ -77,9 +74,15 @@ with open("app/src/main/res/drawable/ic_launcher_background.xml", "w") as f:
 with open("app/src/main/res/drawable/ic_launcher_foreground.xml", "w") as f:
     f.write(fg)
 
+for p in glob.glob("app/src/main/res/mipmap*/ic_launcher*.png") + glob.glob("app/src/main/res/mipmap*/ic_launcher*.webp"):
+    with open(os.path.splitext(p)[0] + ".png", "wb") as f:
+        f.write(make_z_png())
+    if p.endswith(".webp"):
+        os.remove(p)
+
 for p in glob.glob("app/src/main/res/drawable*/*"):
     fn = os.path.basename(p).lower()
-    if any(k in fn for k in ["logo", "aurex", "about", "player", "launcher", "brand"]):
+    if any(k in fn for k in ["logo", "aurex", "about", "player", "launcher", "brand", "app_icon"]):
         if fn.endswith(".xml"):
             with open(p, "w") as f:
                 f.write(full)
@@ -88,5 +91,4 @@ for p in glob.glob("app/src/main/res/drawable*/*"):
                 f.write(make_z_png())
             if fn.endswith(".webp"):
                 os.remove(p)
-
-print("DRAWABLES:", sorted(glob.glob("app/src/main/res/drawable*/*")))
+                
